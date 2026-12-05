@@ -816,7 +816,8 @@ namespace Gsplat
         public bool GlobalRenderEnabled { get; private set; }
 
         /// <summary>True when the wave-op GPU radix sorter is available.</summary>
-        public bool GpuSortEnabled => !GsplatUtils.UseVertexDataTextures && m_sortPass is { Valid: true };
+        public bool GpuSortEnabled => !GsplatUtils.UseVertexDataTextures && m_sortPass is { Valid: true } &&
+            Application.platform != RuntimePlatform.Android;
 
         /// <summary>True when sorting is using the portable CPU fallback.</summary>
         public bool CpuFallbackEnabled => !GpuSortEnabled && CpuFallbackSupported;
